@@ -1,0 +1,30 @@
+.ctrl-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.ctrl-label {
+  width: 78px;
+  flex-shrink: 0;
+  line-height: 32px;
+  color: #606266;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ctrl-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ctrl-color-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 112px;
+}

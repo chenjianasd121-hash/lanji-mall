@@ -1,0 +1,17 @@
+# Local runtime, database sources and credentials
+/.lili-local.env
+/lilishop-infra/
+**/.env
+**/.env.*
+!**/.env.example
+**/.env.local
+**/.env.*.local
+**/public/config.local.js
+**/node_modules/
+**/dist/
+**/target/
+**/coverage/
+**/.idea/
+*.log
+*.dump
+*.sqlite*

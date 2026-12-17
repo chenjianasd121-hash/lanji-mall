@@ -1,0 +1,99 @@
+package cn.lili.modules.live.serviceimpl;
+
+import cn.lili.cache.Cache;
+import cn.lili.common.utils.CurrencyUtil;
+import cn.lili.modules.live.entity.vos.LiveOrderStatisticsVO;
+import cn.lili.modules.live.service.LiveOperateService;
+import cn.lili.modules.live.service.LiveOrderService;
+import cn.lili.modules.live.service.LiveRoomService;
+import cn.lili.modules.order.order.entity.dos.Order;
+import cn.lili.modules.order.order.entity.dto.OrderSearchParams;
+import cn.lili.modules.order.order.entity.enums.OrderStatusEnum;
+import cn.lili.modules.order.order.entity.vo.OrderSimpleVO;
+import cn.lili.modules.order.order.service.OrderService;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * @author chc
+ * @since 2022/6/2114:46
+ */
+@Service
+@RequiredArgsConstructor
+public class LiveOrderServiceImpl implements LiveOrderService {
+
+    private final OrderService orderService;
+
+    private final LiveOperateService liveOperateService;
+
+    @Override
+    public IPage<OrderSimpleVO> queryOrderPage(OrderSearchParams orderSearchParams) {
+        return orderService.queryManageByParams(orderSearchParams);
+    }
+
+    @Override
+    public LiveOrderStatisticsVO statistics(String liveRoomId) {
+        LiveOrderStatisticsVO orderStatisticsVO = new LiveOrderStatisticsVO();
+
+        OrderSearchParams orderSearchParams = new OrderSearchParams();
+        orderSearchParams.setLiveRoomId(liveRoomId);
+        List<String> statusList = Arrays.asList(
+                OrderStatusEnum.PAID.name(),
+                OrderStatusEnum.COMPLETED.name(),
+                OrderStatusEnum.UNDELIVERED.name(),
+                OrderStatusEnum.DELIVERED.name(),
+                OrderStatusEnum.STAY_PICKED_UP.name(),
+                // 注意这里你原来漏了.name()
+                OrderStatusEnum.PARTS_DELIVERED.name(),
+                OrderStatusEnum.TAKE.name()
+        );
+        orderSearchParams.setOrderStatusList(statusList);
+
+        List<Order> orderList = orderService.queryListByParams(orderSearchParams);
+
+        if (orderList != null && !orderList.isEmpty()) {
+
+            long salesVolume = orderList.stream()
+                    // 提取 buyerId
+                    .map(Order::getMemberId)
+                    // 去重
+                    .distinct()
+                    // 统计数量
+                    .count();
+
+            BigDecimal totalAmount = orderList.stream()
+                    .map(Order::getFlowPrice)
+                    .reduce(BigDecimal.ZERO, CurrencyUtil::addMoney);
+
+            orderStatisticsVO.setTotalAmount(totalAmount);
+            orderStatisticsVO.setSalesVolume(orderList.size());
+            orderStatisticsVO.setDealUserCount(salesVolume);
+
+            Long viewCount = liveOperateService.getCacheView(liveRoomId);
+            if (viewCount > 0 && salesVolume > 0) {
+                orderStatisticsVO.setConversionRate(((double) salesVolume / viewCount) * 100);
+            } else {
+                orderStatisticsVO.setConversionRate(0D);
+            }
+
+            if (totalAmount.signum() > 0 && !orderList.isEmpty()) {
+                BigDecimal averageOrderValue = CurrencyUtil.divDecimal(totalAmount, BigDecimal.valueOf(orderList.size()), 2, RoundingMode.HALF_UP);
+                orderStatisticsVO.setAverageOrderValue(averageOrderValue);
+            } else {
+                orderStatisticsVO.setAverageOrderValue(BigDecimal.ZERO);
+            }
+        }
+
+
+        return orderStatisticsVO;
+    }
+
+
+}

@@ -1,0 +1,44 @@
+{
+  "name": "@lilishop/im",
+  "version": "5.1.1",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@lilishop/shared": "workspace:*",
+    "axios": "^1.7.9",
+    "element-plus": "^2.14.1",
+    "js-audio-recorder": "^1.0.6",
+    "js-base64": "^2.5.1",
+    "nprogress": "^0.2.0",
+    "pinia": "^4.0.3",
+    "prismjs": "^1.29.0",
+    "qs": "^6.9.4",
+    "vue": "^3.5.35",
+    "vue-cropper": "^1.1.1",
+    "vue-prism-editor": "2.0.0-alpha.2",
+    "vue-router": "^4.6.4",
+    "vue-virtual-scroller": "^3.0.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/compiler-sfc": "^3.5.35",
+    "eslint": "^9.39.4",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.13.0",
+    "less": "^4.2.0",
+    "vite": "^5.4.21",
+    "vue-eslint-parser": "^10.4.1"
+  }
+}

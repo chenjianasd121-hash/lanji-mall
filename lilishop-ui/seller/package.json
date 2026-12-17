@@ -1,0 +1,50 @@
+{
+  "name": "@lilishop/seller",
+  "version": "5.1.1",
+  "private": true,
+  "description": "lilishop-ui",
+  "author": "lili-platform",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@amap/amap-jsapi-loader": "0.0.7",
+    "@antv/g2": "^4.1.14",
+    "@element-plus/icons-vue": "^2.3.2",
+    "@lilishop/shared": "workspace:*",
+    "axios": "^1.7.9",
+    "dplayer": "^1.27.1",
+    "element-plus": "^2.14.1",
+    "js-cookie": "^2.2.1",
+    "nprogress": "^0.2.0",
+    "pinia": "^4.0.3",
+    "swiper": "^6.3.5",
+    "uuid": "^8.3.2",
+    "vue": "^3.5.35",
+    "vue-qr": "^5.0.3",
+    "vue-router": "^4.6.4",
+    "vuedraggable": "^4.1.0",
+    "xss": "^1.0.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "@vue/compiler-sfc": "^3.5.35",
+    "eslint": "^9.39.4",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.13.0",
+    "sass": "^1.63.6",
+    "unplugin-vue-components": "0.27.5",
+    "vite": "^5.4.21",
+    "vue-eslint-parser": "^10.4.1"
+  }
+}

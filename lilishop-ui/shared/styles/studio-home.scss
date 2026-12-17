@@ -1,0 +1,20 @@
+.card {
+  border-color: #e8e9ec;
+  border-radius: 15px;
+  box-shadow: none;
+  h2, h4 { font-weight: 650; letter-spacing: -.015em; color: #142823; }
+  .count-item, .todo-item, .today-item {
+    border-radius: 11px;
+    border: 1px solid #eceef0;
+    background: #f4f7f5;
+    color: #535961;
+    .counts { font-weight: 650; color: #15181c; font-variant-numeric: tabular-nums; }
+    &:hover { box-shadow: none; border-color: #f8b399; transform: none; }
+  }
+  .count-item:first-child {
+    background: #103e35;
+    color: #fff;
+    .counts { color: #fff; }
+    .icon { color: #fe6a2f; }
+  }
+}

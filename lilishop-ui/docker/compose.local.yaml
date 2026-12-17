@@ -1,0 +1,65 @@
+name: lili-local-511
+x-app: &app
+  environment:
+    TZ: Asia/Shanghai
+    SPRING_PROFILES_ACTIVE: dev
+    LILI_DB_URL: jdbc:mysql://db:3306/lilishop?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    LILI_DB_USERNAME: lili
+    LILI_DB_PASSWORD: ${DB_SECRET:?}
+    LILI_REDIS_HOST: cache
+    LILI_REDIS_PORT: "6379"
+    LILI_REDIS_PASSWORD: ${CACHE_SECRET:?}
+    LILI_JWT_SECRET: ${JWT_SECRET:?}
+  depends_on:
+    db: { condition: service_healthy }
+    cache: { condition: service_healthy }
+
+services:
+  db:
+    image: mysql:8.0.30
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--default-time-zone=+08:00"]
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: lilishop
+      MYSQL_USER: lili
+      MYSQL_PASSWORD: ${DB_SECRET:?}
+      TZ: Asia/Shanghai
+    volumes:
+      - localdb:/var/lib/mysql
+      - ../../lilishop-infra/init/mysql/01_lilishop.sql:/docker-entrypoint-initdb.d/01-base.sql:ro
+      - ../../lilishop-infra/init/mysql/patches/2026-12-05-outbound-webhook.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ../../lilishop-infra/init/mysql/patches/2026-12-08-ops-webhook-mq-menus.sql:/docker-entrypoint-initdb.d/03.sql:ro
+      - ../../lilishop-infra/init/mysql/patches/2026-12-12-update-withdrawal-setting-wechat-compliance.sql:/docker-entrypoint-initdb.d/04.sql:ro
+      - ../../lilishop-infra/init/mysql/patches/2026-12-14-store-commission-mode.sql:/docker-entrypoint-initdb.d/05.sql:ro
+      - ./06-lanji.sql:/docker-entrypoint-initdb.d/06-lanji.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -u lili lilishop -e 'SELECT 1 FROM li_goods LIMIT 1'"]
+      interval: 6s
+      timeout: 5s
+      retries: 25
+  cache:
+    image: redis:7.0.4
+    command: ["redis-server", "--requirepass", "${CACHE_SECRET:?}"]
+    environment:
+      REDISCLI_AUTH: ${CACHE_SECRET:?}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  buyer:
+    <<: *app
+    build:
+      context: ../../lilishop
+      dockerfile: ../lilishop-ui/docker/LocalApi.Dockerfile
+      args: { MODULE: buyer-api }
+    ports: ["127.0.0.1:8888:8888"]
+  manager:
+    <<: *app
+    build:
+      context: ../../lilishop
+      dockerfile: ../lilishop-ui/docker/LocalApi.Dockerfile
+      args: { MODULE: manager-api }
+    ports: ["127.0.0.1:8887:8887"]
+volumes:
+  localdb:

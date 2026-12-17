@@ -1,0 +1,701 @@
+.order-detail-page {
+  padding-bottom: 28px;
+  color: #303133;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 顶部单行紧凑头栏 ==================== */
+.detail-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.back-link {
+  padding: 0;
+  color: #606266;
+  font-size: 13px;
+
+  &:hover {
+    color: #409eff;
+  }
+}
+
+.top-divider {
+  width: 1px;
+  height: 14px;
+  background: #dcdfe6;
+}
+
+.sn-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sn-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2329;
+  letter-spacing: 0.2px;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #303133;
+
+  &.is-success .status-dot {
+    background: #67c23a;
+  }
+
+  &.is-primary .status-dot {
+    background: #409eff;
+  }
+
+  &.is-warning .status-dot {
+    background: #e6a23c;
+  }
+
+  &.is-danger {
+    color: #f56c6c;
+    .status-dot {
+      background: #f56c6c;
+    }
+  }
+
+  &.is-info .status-dot {
+    background: #909399;
+  }
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: #909399;
+}
+
+.top-meta-text {
+  font-size: 12px;
+  color: #909399;
+}
+
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== 2 栏非对称主布局 ==================== */
+.detail-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.detail-primary-col,
+.detail-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detail-card {
+  background: #ffffff;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detail-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2329;
+  line-height: 20px;
+}
+
+.section-meta {
+  font-size: 12px;
+  color: #909399;
+}
+
+.detail-card-body {
+  padding: 16px 18px;
+
+  &.no-pad {
+    padding: 0;
+  }
+}
+
+/* ==================== 包裹与商品分组 ==================== */
+.package-group + .package-group {
+  border-top: 1px solid #ebeef5;
+}
+
+.package-group-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #f8fafc;
+  border-bottom: 1px solid #f0f2f5;
+  flex-wrap: wrap;
+}
+
+.pkg-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #606266;
+}
+
+.pkg-title {
+  font-weight: 600;
+  color: #303133;
+}
+
+.pkg-sep {
+  color: #c0c4cc;
+}
+
+.pkg-carrier {
+  color: #303133;
+}
+
+.pkg-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #303133;
+}
+
+.pkg-time {
+  font-size: 12px;
+  color: #909399;
+}
+
+.pkg-pending-tip {
+  font-size: 12px;
+  color: #e6a23c;
+}
+
+.copy-inline-btn {
+  border: 0;
+  padding: 0;
+  margin-left: 4px;
+  background: transparent;
+  color: #409eff;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+
+  & + .order-item-row {
+    border-top: 1px solid #f2f3f5;
+  }
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.item-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  border: 1px solid #f0f2f5;
+  background: #f5f7fa;
+  flex: none;
+}
+
+.item-thumb-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c0c4cc;
+  font-size: 12px;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1f2329;
+  line-height: 20px;
+}
+
+.gift-prefix {
+  color: #f56c6c;
+  margin-right: 4px;
+  font-weight: 600;
+}
+
+.item-specs {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 17px;
+}
+
+.item-sub-notes {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.note-promo {
+  color: #d97706;
+}
+
+.note-refund {
+  color: #f56c6c;
+  font-weight: 500;
+}
+
+.item-price-col {
+  width: 140px;
+  flex: none;
+  text-align: right;
+  font-size: 13px;
+  color: #606266;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.strike-price {
+  color: #c0c4cc;
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+.gift-zero {
+  color: #f56c6c;
+  font-weight: 600;
+}
+
+.item-qty {
+  color: #909399;
+  font-size: 12px;
+}
+
+.item-subtotal-col {
+  width: 112px;
+  flex: none;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.empty-items-text {
+  padding: 28px 18px;
+  text-align: center;
+  color: #909399;
+  font-size: 13px;
+}
+
+/* ==================== 电子卡券卡密 ==================== */
+.ecoupon-card-keys {
+  padding: 14px 18px 18px;
+  border-top: 1px solid #f0f2f5;
+}
+
+.sub-header-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 10px;
+}
+
+.card-key-status {
+  font-size: 12px;
+  color: #67c23a;
+  font-weight: 500;
+}
+
+/* ==================== 费用结算账单 ==================== */
+.pay-status-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #606266;
+
+  &.is-paid .status-dot {
+    background: #67c23a;
+  }
+
+  &.is-unpaid .status-dot {
+    background: #e6a23c;
+  }
+}
+
+.settlement-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 20px;
+
+  &.is-emphasis {
+    .ledger-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2329;
+    }
+  }
+}
+
+.ledger-label {
+  color: #606266;
+}
+
+.ledger-value {
+  color: #303133;
+  font-weight: 500;
+
+  &.is-discount {
+    color: #67c23a;
+  }
+
+  &.is-refund {
+    color: #f56c6c;
+    font-weight: 600;
+  }
+}
+
+.ledger-divider {
+  height: 1px;
+  background: #f0f2f5;
+  margin: 4px 0;
+}
+
+.ledger-final-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2329;
+}
+
+/* ==================== 右侧纵向履约进度 ==================== */
+.vertical-stepper {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-step-item {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+
+  &.is-done {
+    .v-step-dot {
+      background: #67c23a;
+      box-shadow: 0 0 0 3px rgba(103, 194, 58, 0.16);
+    }
+
+    .v-step-line {
+      background: #c2e7b0;
+    }
+
+    .v-step-title {
+      color: #1f2329;
+      font-weight: 500;
+    }
+  }
+
+  &.is-active {
+    .v-step-dot {
+      background: #409eff;
+      box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.18);
+    }
+
+    .v-step-title {
+      color: #409eff;
+      font-weight: 600;
+    }
+  }
+
+  &.is-pending,
+  &.is-cancelled {
+    .v-step-dot {
+      background: #dcdfe6;
+    }
+
+    .v-step-title {
+      color: #909399;
+    }
+  }
+}
+
+.v-step-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 14px;
+  flex: none;
+  padding-top: 5px;
+}
+
+.v-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.v-step-line {
+  width: 1.5px;
+  flex: 1;
+  min-height: 22px;
+  margin-top: 5px;
+  background: #ebeef5;
+}
+
+.v-step-content {
+  flex: 1;
+  padding-bottom: 14px;
+}
+
+.v-step-item:last-child .v-step-content {
+  padding-bottom: 0;
+}
+
+.v-step-title {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.v-step-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 17px;
+}
+
+/* ==================== 右侧信息 KV 列表 ==================== */
+.side-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-kv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.side-kv-label {
+  width: 64px;
+  flex: none;
+  color: #909399;
+}
+
+.side-kv-val {
+  flex: 1;
+  min-width: 0;
+  color: #303133;
+  word-break: break-word;
+
+  &.is-strong {
+    font-weight: 600;
+    color: #1f2329;
+  }
+
+  &.is-muted {
+    color: #c0c4cc;
+  }
+
+  &.is-success {
+    color: #67c23a;
+    font-weight: 500;
+  }
+
+  &.flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.side-divider {
+  height: 1px;
+  background: #f2f3f5;
+  margin: 2px 0;
+}
+
+.form-ans-line {
+  font-size: 12px;
+  line-height: 18px;
+
+  .f-label {
+    color: #909399;
+  }
+
+  .f-val {
+    color: #303133;
+  }
+}
+
+/* ==================== 物流抽屉与弹窗 ==================== */
+.logistics-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.logistics-summary-card {
+  background: #f8fafc;
+  border: 1px solid #ebeef5;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logistics-carrier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.logistics-carrier-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.logistics-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.logistics-meta-label {
+  width: 64px;
+  flex: none;
+  color: #909399;
+}
+
+.logistics-meta-value {
+  flex: 1;
+  color: #303133;
+  word-break: break-all;
+}
+
+.logistics-trace-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2329;
+  margin-bottom: 14px;
+}
+
+.logistics-timeline {
+  padding-left: 4px;
+}
+
+.logistics-trace-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #606266;
+
+  &.is-latest {
+    color: #1f2329;
+    font-weight: 600;
+  }
+}
+
+.addr-select-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+@media (max-width: 1080px) {
+  .detail-main-grid {
+    grid-template-columns: 1fr;
+  }
+}

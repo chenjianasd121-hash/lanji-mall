@@ -1,0 +1,32 @@
+.login {
+  --seller-accent: #103e35;
+  --focus-ring: #f2571e21;
+  --el-color-primary: #c8420c;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 52%) minmax(0, 1fr);
+  color: #112f28;
+  background: #fff;
+}
+.login-main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 52px 36px 28px;
+}
+.login-panel { width: min(100%, 390px); margin: auto 0; }
+.login-title { color: #112f28; font-size: 29px; font-weight: 720; margin: 0; }
+.login-subtitle { margin: 9px 0 28px; font-size: 14px; color: #71767f; }
+.login .login-btn {
+  height: 48px; width: 100%; margin-top: 10px; color: white;
+  border: 0; border-radius: 24px; background: #103e35; font-weight: 600; font-size: 15px; letter-spacing: .08em;
+  &:hover:not(.is-disabled) { background: #dc490e; }
+}
+.login-footer { margin-top: 22px; font-size: 12px; color: #72757c; }
+@media(max-width:850px) {
+  .login { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .login-main { min-height: 0; padding: 34px 22px 20px; }
+}

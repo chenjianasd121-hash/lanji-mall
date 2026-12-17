@@ -1,0 +1,27 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["element-plus/global"]
+  },
+  "include": [
+    "env.d.ts",
+    "types/**/*.ts",
+    "types/**/*.d.ts",
+    "components/**/*.vue",
+    "utils/**/*.js",
+    "TopNavigation.vue",
+    "GoodsArrivalList.vue",
+    "top-navigation.js",
+    "arrival-api.js",
+    "free-layout/**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests/**",
+    "vitest.config.mjs",
+    "eslint-config.cjs",
+    "vite-shared-plugin.mjs"
+  ]
+}

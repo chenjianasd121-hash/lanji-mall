@@ -1,0 +1,138 @@
+# Lilishop 后端 CI：在 Java 21 环境下执行代码质量门禁（Spotless + Checkstyle）、全量单元测试与多模块打包校验
+# @author Bulbasaur
+# @since 2026-12-03
+
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build & Test (Java 21)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run Spotless incremental format check
+        id: spotless
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_REF" ] && git rev-parse --verify "origin/${BASE_REF}^{commit}" >/dev/null 2>&1; then
+            RATCHET_FROM="origin/${BASE_REF}"
+          elif [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            RATCHET_FROM="$BEFORE_SHA"
+          elif git rev-parse --verify "HEAD~1^{commit}" >/dev/null 2>&1; then
+            RATCHET_FROM="HEAD~1"
+          else
+            RATCHET_FROM="HEAD"
+          fi
+          echo "ratchet_from=$RATCHET_FROM" >> "$GITHUB_OUTPUT"
+          echo "Spotless ratchetFrom=$RATCHET_FROM"
+          mvn -B -ntp -Pquality spotless:check "-Dspotless.ratchetFrom=${RATCHET_FROM}"
+
+      - name: Run Checkstyle static analysis
+        id: checkstyle
+        run: mvn -B -ntp -Pquality checkstyle:check
+
+      - name: Publish code quality gate summary
+        if: always()
+        shell: bash
+        env:
+          SPOTLESS_OUTCOME: ${{ steps.spotless.outcome }}
+          CHECKSTYLE_OUTCOME: ${{ steps.checkstyle.outcome }}
+          RATCHET_FROM: ${{ steps.spotless.outputs.ratchet_from }}
+        run: |
+          fmt_status() {
+            case "$1" in
+              success) echo "✅ 通过" ;;
+              failure) echo "❌ 未通过" ;;
+              skipped) echo "⏭️ 跳过" ;;
+              *) echo "⚠️ $1" ;;
+            esac
+          }
+          {
+            echo "### 代码质量门禁报告（Spotless + Checkstyle）"
+            echo ""
+            echo "| 检查项 | 覆盖范围与规则 | 状态 |"
+            echo "| :--- | :--- | :---: |"
+            echo "| **Spotless 增量格式门禁** | 相对 \`${RATCHET_FROM:-HEAD}\` 的变更 Java 文件（无用导入 / 行尾空格 / 末尾换行 / 4 空格缩进 / 混合行尾） | $(fmt_status "$SPOTLESS_OUTCOME") |"
+            echo "| **Checkstyle 静态缺陷扫描** | 全仓 7 模块（\`config/checkstyle/checkstyle.xml\`：空 catch / 调试残留 / \`printStackTrace\` / 禁用依赖） | $(fmt_status "$CHECKSTYLE_OUTCOME") |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run unit tests, generate JaCoCo coverage, and package modules
+        run: mvn -B -ntp -Pcoverage package
+
+      - name: Publish JaCoCo coverage summary
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, os, xml.etree.ElementTree as ET
+
+          reports = sorted(glob.glob("**/target/site/jacoco/jacoco.xml", recursive=True))
+          print("### JaCoCo 单元测试覆盖率报告")
+          print("")
+          if not reports:
+              print("未找到 JaCoCo XML 报告。")
+          else:
+              print("| 模块 | 行覆盖率 (Line) | 分支覆盖率 (Branch) | 指令覆盖率 (Instruction) |")
+              print("| :--- | :---: | :---: | :---: |")
+              totals = {"LINE": [0, 0], "BRANCH": [0, 0], "INSTRUCTION": [0, 0]}
+              for path in reports:
+                  module = path.split("/target/")[0]
+                  root = ET.parse(path).getroot()
+                  counters = {c.attrib["type"]: (int(c.attrib["covered"]), int(c.attrib["missed"]))
+                              for c in root.findall("counter")}
+                  def fmt(kind):
+                      cov, miss = counters.get(kind, (0, 0))
+                      totals[kind][0] += cov
+                      totals[kind][1] += miss
+                      total = cov + miss
+                      pct = (cov / total * 100.0) if total else 0.0
+                      return f"{pct:.1f}% ({cov}/{total})"
+                  print(f"| `{module}` | {fmt('LINE')} | {fmt('BRANCH')} | {fmt('INSTRUCTION')} |")
+              def fmt_total(kind):
+                  cov, miss = totals[kind]
+                  total = cov + miss
+                  pct = (cov / total * 100.0) if total else 0.0
+                  return f"**{pct:.1f}%** ({cov}/{total})"
+              print(f"| **合计** | {fmt_total('LINE')} | {fmt_total('BRANCH')} | {fmt_total('INSTRUCTION')} |")
+          PY
+
+      - name: Upload JaCoCo HTML/XML reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-reports
+          path: "**/target/site/jacoco/**"
+          retention-days: 14
+          if-no-files-found: ignore

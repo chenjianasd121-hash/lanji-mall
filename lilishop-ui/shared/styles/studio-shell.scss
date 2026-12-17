@@ -1,0 +1,32 @@
+.main {
+  --lili-color-primary: #c94810;
+  --lili-text-primary: #142823;
+  --lili-text-secondary: #555b64;
+  --lili-radius-md: 9px;
+  --lili-radius-lg: 14px;
+  --el-color-primary: #c3440e;
+  --el-color-primary-light-3: #dd591e;
+  --el-color-primary-light-5: #ea875c;
+  --el-color-primary-light-7: #ffcbaf;
+  --el-color-primary-light-8: #ffdfce;
+  --el-color-primary-light-9: #fff3eb;
+  --el-color-primary-dark-2: #9b3007;
+  --el-border-radius-base: 8px;
+  --el-text-color-primary: #142823;
+  --el-table-header-bg-color: #fafbfc;
+  font-family: var(--lili-font-family);
+  font-variant-numeric: tabular-nums;
+
+  .main-header-con, .main-header-con.has-tabs, .sidebar-menu-con {
+    box-shadow: none;
+    background: white;
+    border-color: #e8e9ec;
+  }
+  .sidebar-menu-con { border-right: 1px solid #e9eaec; }
+  .sidebar-menu-con .el-menu-item.is-active { color: #103e35; background: #eaf4ed; font-weight: 600; }
+  .single-page-con { background: #f4f7f5; }
+  .single-page .el-card { border-radius: 14px; border-color: #e8e9ec; box-shadow: none; }
+  .single-page .el-table { --el-table-header-bg-color: #fafbfc; --el-table-row-hover-bg-color: #fffbf8; --el-table-border-color: #efeff1; }
+  .single-page .el-table th.el-table__cell { font-weight: 600; color: #525965; }
+  .single-page .el-button { border-radius: 8px; }
+}

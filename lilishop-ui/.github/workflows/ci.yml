@@ -1,0 +1,93 @@
+# Lilishop Web 前端 CI：基于 pnpm Workspace 并行执行四端 ESLint 9、Vite 5 生产构建与全量单元测试
+# @author Bulbasaur
+# @since 2026-12-03
+
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-build-test:
+    name: ${{ matrix.app.name }} (Node 22 / pnpm)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - name: buyer
+            pkg: "@lilishop/buyer"
+            has_test: true
+          - name: seller
+            pkg: "@lilishop/seller"
+            has_test: true
+          - name: manager
+            pkg: "@lilishop/manager"
+            has_test: true
+          - name: im
+            pkg: "@lilishop/im"
+            has_test: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile --filter "${{ matrix.app.pkg }}..."
+
+      - name: Run ESLint 9 check
+        run: pnpm --filter "${{ matrix.app.pkg }}" lint -- --quiet
+
+      - name: Build production bundle (Vite 5)
+        run: pnpm --filter "${{ matrix.app.pkg }}" build
+
+      - name: Run unit tests
+        if: matrix.app.has_test
+        run: pnpm --filter "${{ matrix.app.pkg }}" test
+
+  shared-tests:
+    name: shared typecheck & regression tests (Node 22 / pnpm)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run TypeScript / vue-tsc typecheck
+        run: pnpm typecheck
+
+      - name: Run all shared regression tests
+        run: pnpm --filter "@lilishop/shared" test
